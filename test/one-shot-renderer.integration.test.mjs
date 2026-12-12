@@ -220,14 +220,14 @@ test("one-shot injection widens native renderer geometry and survives SPA change
     };
     const after = await evaluate("measure()");
     assertWide(after);
-    await t.test("prose and list items use the full transcript width with 1.8 line spacing", async () => {
+    await t.test("prose and list items use the full transcript width with 1.5 line spacing", async () => {
       for (const id of ["prose", "list-text", "user-prose", "list-intro"]) {
         const { width, font, leading } = await evaluate(`(() => {
           const el = document.getElementById(${JSON.stringify(id)}), style = getComputedStyle(el);
           return { width: el.getBoundingClientRect().width, font: parseFloat(style.fontSize), leading: parseFloat(style.lineHeight) };
         })()`);
         assert.ok(width > 48 * font, id + " must not be capped at 48em");
-        assert.ok(Math.abs(leading / font - 1.8) < 0.001, id + " must use 1.8 line spacing");
+        assert.ok(Math.abs(leading / font - 1.5) < 0.001, id + " must use 1.5 line spacing");
       }
     });
     await t.test("the native translate shift cannot push the transcript under the sidebar", async () => {
