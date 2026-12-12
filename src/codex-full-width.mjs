@@ -228,6 +228,13 @@ export const FULL_WIDTH_CSS = `
   min-width: 100% !important;
 }
 
+/* Denser table rows: the blank space between rows is roughly halved
+   (row pitch 41px to 28px) by cutting the 8.75px/7px cell padding to 2px. */
+:root[data-codex-window-type="electron"]
+  [data-markdown-table="true"] :is(td, th) {
+  padding-block: 2px !important;
+}
+
 :root[data-codex-window-type="electron"] header:has(
     [data-testid="app-shell-header-context-menu-surface"]
   ) {
