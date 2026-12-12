@@ -32,7 +32,9 @@ measured in the official app 26.1209.22210.
 | Gap between consecutive paragraphs | 14px (native) | 6px |
 | Gap between turns | about 32px of margin | 12px |
 | Hover action rows (copy, feedback, edit) | 26px buttons, 6px top margin | 20px buttons, 2px top margin |
-| Table row height | 41px (cell padding 8.75px, header 7px) | 28px (cell padding 2px) |
+| Table row height | 41px (cell padding 8.75px, header 7px) | 28px at the old font size (cell padding 2px) |
+| Table text size | 12.25px (0.875 of the chat font) | 14px, same as chat text |
+| Code block text size | 12px | 13px (inline code follows its text at 0.92em, about 12.9px) |
 
 Notes:
 
@@ -49,8 +51,10 @@ Notes:
   Node.js 22.23.4), plus live DOM measurements in the running app with the
   sidebar and summary panel open and closed. The spacing values were measured,
   not compared against reference screenshots. The integration test covers the
-  sidebar `translate` fix, line height, and the absence of the prose cap, not
-  the spacing values.
+  sidebar `translate` fix, line height, the absence of the prose cap, and the
+  table and code font sizes, not the spacing values. The new table and code
+  sizes were checked through the app's font variables and the fixture, not on a
+  rendered table in the live app.
 
 ## Before and after
 

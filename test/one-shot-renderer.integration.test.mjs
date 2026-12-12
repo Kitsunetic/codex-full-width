@@ -230,6 +230,14 @@ test("one-shot injection widens native renderer geometry and survives SPA change
         assert.ok(Math.abs(leading / font - 1.3) < 0.001, id + " must use 1.3 line spacing");
       }
     });
+    await t.test("tables use the chat font size and code blocks a 13px code font", async () => {
+      const { cell, chat, code } = await evaluate(`(() => {
+        const root = getComputedStyle(document.documentElement);
+        return { cell: parseFloat(getComputedStyle(document.querySelector('#table td')).fontSize), chat: parseFloat(root.getPropertyValue('--codex-chat-font-size') || '14'), code: root.getPropertyValue('--codex-chat-code-font-size').trim() };
+      })()`);
+      assert.equal(cell, chat, "Table cells must use the chat font size");
+      assert.equal(code, "13px", "Code blocks must use the 13px code font variable");
+    });
     await t.test("the native translate shift cannot push the transcript under the sidebar", async () => {
       // The app re-centers its narrow column with the individual translate property.
       const { translate, left, shellLeft } = await evaluate(`(() => {

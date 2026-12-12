@@ -232,6 +232,18 @@ export const FULL_WIDTH_CSS = `
   min-width: 100% !important;
 }
 
+/* Larger text in tables (the app uses 0.875 of the chat font size, 12.25px) and
+   code blocks (the app's code font variable is 12px). Inline code follows the
+   surrounding text at 0.92em. */
+:root[data-codex-window-type="electron"] {
+  --codex-chat-code-font-size: 13px !important;
+}
+
+:root[data-codex-window-type="electron"]
+  [data-markdown-table="true"] :is(td, th) {
+  font-size: var(--codex-chat-font-size, 14px) !important;
+}
+
 /* Denser table rows: the blank space between rows is roughly halved
    (row pitch 41px to 28px) by cutting the 8.75px/7px cell padding to 2px. */
 :root[data-codex-window-type="electron"]
