@@ -194,18 +194,22 @@ export const FULL_WIDTH_CSS = `
 }
 
 /* Tighter vertical rhythm between turns. The hover action rows (copy, edit,
-   feedback) keep their size but overlap part of the gap below them. The last
-   turn keeps its action row fully inside the scroll area. */
+   feedback) are made shorter instead of being pulled up with a negative
+   margin: an overflowing row is clipped by the transcript container. */
 :root[data-codex-window-type="electron"] .thread-scroll-container
   :has(> [class*="data-virtualized-turn-content"]) {
   margin-top: 12px !important;
 }
 
 :root[data-codex-window-type="electron"] .thread-scroll-container
-  :has(> [class*="data-virtualized-turn-content"]):not(:last-child) .turn-action-controls,
+  .turn-action-controls {
+  margin-top: 2px !important;
+}
+
 :root[data-codex-window-type="electron"] .thread-scroll-container
-  [class*="group/user-message"] > div:last-child {
-  margin-bottom: -14px !important;
+  :is(.turn-action-controls, [class*="group/user-message"] > div:last-child) button {
+  padding-block: 1px !important;
+  height: 20px !important;
 }
 
 :root[data-codex-window-type="electron"]
