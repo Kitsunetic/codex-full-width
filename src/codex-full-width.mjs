@@ -175,7 +175,7 @@ export const FULL_WIDTH_CSS = `
 ) :is(p, li):not(:where(table *, pre *, [data-diff-view] *)),
 :root[data-codex-window-type="electron"] .messaging-root .message-text:not(.big-emoji)
   [data-fitted-message-text]:not([data-markdown-text-style]) {
-  line-height: 1.35;
+  line-height: 1.1;
   max-inline-size: none !important;
 }
 

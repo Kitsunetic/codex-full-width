@@ -64,7 +64,7 @@ plus native content padding. Do not turn it into a global `100vw` override.
 Markdown table blocks, their wrappers, and tables fill the inner content
 region. Diagrams and media keep native wide-block limits.
 
-Conversation prose gets 1.35× line height but no width cap (the former 48em cap
+Conversation prose gets 1.1× line height but no width cap (the former 48em cap
 was removed locally so text wraps at the full transcript width). The app's own
 `translate` shift on `.thread-scroll-container > div` is cancelled; otherwise
 the wide column slides under the open sidebar.
