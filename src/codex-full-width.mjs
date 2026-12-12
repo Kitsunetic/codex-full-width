@@ -168,7 +168,7 @@ export const FULL_WIDTH_CSS = `
   translate: none !important;
 }
 
-/* Limit reading width on text itself, not on the transcript or the composer. */
+/* Prose uses the full transcript width; only line spacing is adjusted. */
 :root[data-codex-window-type="electron"] :is(
   .thread-scroll-container :is([data-markdown-text-style="assistant-message"], [data-markdown-text-tone="user-message"]),
   .messaging-root .message-text:not(.big-emoji)
@@ -176,11 +176,22 @@ export const FULL_WIDTH_CSS = `
 :root[data-codex-window-type="electron"] .messaging-root .message-text:not(.big-emoji)
   [data-fitted-message-text]:not([data-markdown-text-style]) {
   line-height: 1.8;
+  max-inline-size: none !important;
+}
 
-  /* A list item or paragraph can also wrap a wide block. Leave that block room. */
-  &:not(:has(div, pre, table, figure, img, video, canvas, iframe, details, [data-diff-view])) {
-    max-inline-size: min(100%, 48em);
-  }
+/* Tighter vertical rhythm between turns. The hover action rows (copy, edit,
+   feedback) keep their size but overlap part of the gap below them. The last
+   turn keeps its action row fully inside the scroll area. */
+:root[data-codex-window-type="electron"] .thread-scroll-container
+  :has(> [class*="data-virtualized-turn-content"]) {
+  margin-top: 12px !important;
+}
+
+:root[data-codex-window-type="electron"] .thread-scroll-container
+  :has(> [class*="data-virtualized-turn-content"]):not(:last-child) .turn-action-controls,
+:root[data-codex-window-type="electron"] .thread-scroll-container
+  [class*="group/user-message"] > div:last-child {
+  margin-bottom: -14px !important;
 }
 
 :root[data-codex-window-type="electron"]

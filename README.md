@@ -5,9 +5,8 @@ opens your existing, signed app and applies one stylesheet in memory; it does
 not modify the official app bundle.
 
 The conversation and composer use 90% of the available conversation area.
-Paragraphs and text-only list items in chat and Dot wrap at up to 48em
-(about 100 English characters per line in the current chat font), with 1.8×
-line spacing. Narrow windows wrap sooner. Code, diffs, tables, and the input
+Paragraphs and text-only list items in chat and Dot wrap at the full
+transcript width, with 1.8× line spacing. Code, diffs, tables, and the input
 box keep their available width. The stylesheet also makes room for the open
 summary panel, removes one narrow task-title cap, and gives the fixed title
 header an opaque background.

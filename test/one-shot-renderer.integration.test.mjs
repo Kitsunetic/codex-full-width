@@ -220,24 +220,15 @@ test("one-shot injection widens native renderer geometry and survives SPA change
     };
     const after = await evaluate("measure()");
     assertWide(after);
-    await t.test("ordinary English prose and list items wrap at about 100 characters per line", async () => {
+    await t.test("prose and list items use the full transcript width with 1.8 line spacing", async () => {
       for (const id of ["prose", "list-text", "user-prose", "list-intro"]) {
         const { width, font, leading } = await evaluate(`(() => {
           const el = document.getElementById(${JSON.stringify(id)}), style = getComputedStyle(el);
           return { width: el.getBoundingClientRect().width, font: parseFloat(style.fontSize), leading: parseFloat(style.lineHeight) };
         })()`);
-        assert.equal(width, 48 * font, id + " must be capped at 48em");
+        assert.ok(width > 48 * font, id + " must not be capped at 48em");
         assert.ok(Math.abs(leading / font - 1.8) < 0.001, id + " must use 1.8 line spacing");
-        if (id === "prose" || id === "list-text") {
-          const lengths = await evaluate(`fullLineLengths(${JSON.stringify(id)})`);
-          assert.ok(lengths.length >= 3, id + " must actually wrap");
-          const mean = lengths.reduce((sum, n) => sum + n, 0) / lengths.length;
-          assert.ok(mean >= 85 && mean <= 115, `${id}: expected roughly 100 characters per line; observed ${lengths}`);
-          t.diagnostic(`${id}: ${lengths.join(", ")} characters on complete lines`);
-        }
       }
-      assert.ok((await evaluate("document.getElementById('list-code').getBoundingClientRect().width")) > 900,
-        "Capping list text must not also cap a code block in the same item");
     });
     await t.test("the native translate shift cannot push the transcript under the sidebar", async () => {
       // The app re-centers its narrow column with the individual translate property.
