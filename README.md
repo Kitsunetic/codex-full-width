@@ -4,27 +4,68 @@ A small, unofficial macOS launcher for a wider Codex conversation layout. It
 opens your existing, signed app and applies one stylesheet in memory; it does
 not modify the official app bundle.
 
+> **This is a personal fork** of
+> [Akrabut/codex-full-width](https://github.com/Akrabut/codex-full-width). The
+> launch, signature, and security behavior are unchanged; only the stylesheet
+> differs. See [What this fork changes](#what-this-fork-changes). One fix from
+> it is proposed upstream in
+> [Akrabut/codex-full-width#1](https://github.com/Akrabut/codex-full-width/pull/1).
+
 The conversation and composer use 90% of the available conversation area.
 Paragraphs and text-only list items in chat and Dot wrap at the full
-transcript width, with 1.3× line spacing and tighter paragraph gaps. Code, diffs, tables, and the input
-box keep their available width. The stylesheet also makes room for the open
-summary panel, removes one narrow task-title cap, and gives the fixed title
-header an opaque background.
+transcript width. Code, diffs, tables, and the input box keep their available
+width. The stylesheet also makes room for the open summary panel, removes one
+narrow task-title cap, and gives the fixed title header an opaque background.
 Native padding still applies; “full width” does not mean edge-to-edge.
+
+## What this fork changes
+
+All changes are plain CSS in `FULL_WIDTH_CSS` in
+[`src/codex-full-width.mjs`](src/codex-full-width.mjs). Values are CSS pixels
+measured in the official app 26.1209.22210.
+
+| Area | Upstream | This fork |
+| --- | --- | --- |
+| Transcript under the open sidebar | Column is shifted left by the app's own `translate`, so the start of each line is clipped | `translate` is cancelled; text stays inside the conversation area (also proposed upstream in #1) |
+| Prose width | Paragraphs and list items capped at 48em | No cap; text wraps at the full transcript width |
+| Prose line height | 1.8 | 1.3 |
+| Gap between consecutive paragraphs | 14px (native) | 6px |
+| Gap between turns | about 32px of margin | 12px |
+| Hover action rows (copy, feedback, edit) | 26px buttons, 6px top margin | 20px buttons, 2px top margin |
+| Table row height | 41px (cell padding 8.75px, header 7px) | 28px (cell padding 2px) |
+
+Notes:
+
+- Paragraph spacing applies only to paragraphs that follow each other in chat
+  and user messages. Paragraphs inside lists, tables, code, and quotes, and the
+  spacing around headings and lists, keep the native values.
+- The hover action rows are made shorter instead of being pulled up with a
+  negative margin. An overflowing row is clipped by the transcript container,
+  which cut off the icons on the last turn.
+- Each value is a single number in the stylesheet. To tune one, edit it, rerun
+  `bash scripts/install.sh`, then quit Codex and reopen it through
+  **Codex Full Width**.
+- Checked with `npm test` and `npm run test:integration` (macOS 26.6.2,
+  Node.js 22.23.4), plus live DOM measurements in the running app with the
+  sidebar and summary panel open and closed. The spacing values were measured,
+  not compared against reference screenshots. The integration test covers the
+  sidebar `translate` fix, line height, and the absence of the prose cap, not
+  the spacing values.
 
 ## Before and after
 
-Real screenshots from the owner's Codex, with private text covered by opaque
+Real screenshots from the upstream owner's Codex, with private text covered by opaque
 redaction blocks. Click either image to view it at full resolution.
 
 | Before: narrow conversation column | After: wider conversation and composer |
 | --- | --- |
 | [![Codex before: narrow conversation column, with private text redacted](docs/images/before.png)](docs/images/before.png) | [![Codex after: wider conversation and composer, with private text redacted](docs/images/after.png)](docs/images/after.png) |
 
-These historical screenshots show different content and window heights, not a
-controlled same-content comparison. The after image uses the earlier 80%
-preset and predates the prose cap; today's outer layout uses 90%. No cropping,
-scaling, or AI regeneration was applied to the source images. See
+These historical screenshots come from the upstream project and show different
+content and window heights, not a controlled same-content comparison. The after
+image uses the earlier 80% preset and predates the prose cap; today's outer
+layout uses 90%. They do not show this fork's prose, line, or table spacing.
+No cropping, scaling, or AI regeneration was applied to the source images. See
 [image provenance](docs/images/README.md).
 
 ## Before you install
@@ -48,10 +89,11 @@ Read [SECURITY.md](SECURITY.md) before installing.
 
 ## Install
 
-Download the repository ZIP and extract it, or clone it:
+Clone this fork's branch (the upstream project is
+`https://github.com/Akrabut/codex-full-width.git`):
 
 ```bash
-git clone https://github.com/Akrabut/codex-full-width.git
+git clone -b local/wide-prose-tight-turns https://github.com/Kitsunetic/codex-full-width.git
 cd codex-full-width
 ```
 
