@@ -6,7 +6,7 @@ not modify the official app bundle.
 
 The conversation and composer use 90% of the available conversation area.
 Paragraphs and text-only list items in chat and Dot wrap at the full
-transcript width, with 1.1× line spacing. Code, diffs, tables, and the input
+transcript width, with 1.3× line spacing and tighter paragraph gaps. Code, diffs, tables, and the input
 box keep their available width. The stylesheet also makes room for the open
 summary panel, removes one narrow task-title cap, and gives the fixed title
 header an opaque background.

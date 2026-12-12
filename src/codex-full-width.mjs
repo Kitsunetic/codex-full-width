@@ -175,8 +175,22 @@ export const FULL_WIDTH_CSS = `
 ) :is(p, li):not(:where(table *, pre *, [data-diff-view] *)),
 :root[data-codex-window-type="electron"] .messaging-root .message-text:not(.big-emoji)
   [data-fitted-message-text]:not([data-markdown-text-style]) {
-  line-height: 1.1;
+  line-height: 1.3;
   max-inline-size: none !important;
+}
+
+/* Tighter gap between consecutive paragraphs (the app uses 14px). First and
+   last children keep their native zero margin against the container. */
+:root[data-codex-window-type="electron"] .thread-scroll-container
+  :is([data-markdown-text-style="assistant-message"], [data-markdown-text-tone="user-message"])
+  p:not(:where(li *, table *, pre *, blockquote *)):not(:first-child) {
+  margin-top: 6px !important;
+}
+
+:root[data-codex-window-type="electron"] .thread-scroll-container
+  :is([data-markdown-text-style="assistant-message"], [data-markdown-text-tone="user-message"])
+  p:not(:where(li *, table *, pre *, blockquote *)):not(:last-child) {
+  margin-bottom: 6px !important;
 }
 
 /* Tighter vertical rhythm between turns. The hover action rows (copy, edit,
