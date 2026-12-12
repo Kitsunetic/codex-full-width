@@ -28,8 +28,8 @@ measured in the official app 26.1209.22210.
 | --- | --- | --- |
 | Transcript under the open sidebar | Column is shifted left by the app's own `translate`, so the start of each line is clipped | `translate` is cancelled; text stays inside the conversation area (also proposed upstream in #1) |
 | Prose width | Paragraphs and list items capped at 48em | No cap; text wraps at the full transcript width |
-| Prose line height | 1.8 | 1.3 |
-| Gap between consecutive paragraphs | 14px (native) | 6px |
+| Prose line height | 1.8 | 1.4 |
+| Gap between consecutive paragraphs | 14px (native) | 10px |
 | Gap between turns | about 32px of margin | 12px |
 | Hover action rows (copy, feedback, edit) | 26px buttons, 6px top margin | 20px buttons, 2px top margin |
 | Table row height | 41px (cell padding 8.75px, header 7px) | 28px at the old font size (cell padding 2px) |

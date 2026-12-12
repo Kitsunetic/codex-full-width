@@ -64,10 +64,15 @@ plus native content padding. Do not turn it into a global `100vw` override.
 Markdown table blocks, their wrappers, and tables fill the inner content
 region. Diagrams and media keep native wide-block limits.
 
-Conversation prose gets 1.3× line height; consecutive paragraphs are 6px apart instead of 14px, and table cells use 2px vertical padding (rows 28px instead of 41px) but no width cap (the former 48em cap
-was removed locally so text wraps at the full transcript width). The app's own
-`translate` shift on `.thread-scroll-container > div` is cancelled; otherwise
-the wide column slides under the open sidebar.
+This fork's prose and spacing changes, all plain CSS in `FULL_WIDTH_CSS`:
+
+- Conversation prose has 1.4× line height and no width cap (the former 48em cap
+  was removed so text wraps at the full transcript width).
+- Consecutive paragraphs are 10px apart instead of the native 14px.
+- Table cells use 2px vertical padding and the chat font size; code blocks use
+  a 13px code font variable.
+- The app's own `translate` shift on `.thread-scroll-container > div` is
+  cancelled; otherwise the wide column slides under the open sidebar.
 
 If intentionally changing the 90% policy, update both CSS variables in
 `FULL_WIDTH_CSS`, the hard-coded `90%` comparisons in
