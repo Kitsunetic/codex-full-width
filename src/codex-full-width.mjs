@@ -252,6 +252,40 @@ export const FULL_WIDTH_CSS = `
   line-height: 1.6 !important;
 }
 
+/* Sidebar rows as in the Claude Code tab: 32px rows 2px apart, 8px corners,
+   14px/21px text, 12px/20px section labels. The app uses 30px rows 1px apart,
+   10px corners and 16px/24px text. The panel width is left to the app because
+   the user can drag it. */
+:root[data-codex-window-type="electron"] nav.sidebar-foreground {
+  --spacing-nav-row-gap: 2px;
+}
+
+:root[data-codex-window-type="electron"] nav.sidebar-foreground
+  :is(button[class*="focus-visible:outline-solid"], [class*="cursor-interaction"][class*="hover:bg-secondary-ghost-hover"]) {
+  box-sizing: border-box !important;
+  height: 32px !important;
+  padding-block: 0 !important;
+  border-radius: 8px !important;
+}
+
+:root[data-codex-window-type="electron"] nav.sidebar-foreground
+  :is(button[class*="focus-visible:outline-solid"], [class*="cursor-interaction"][class*="hover:bg-secondary-ghost-hover"])
+  :is(div, span, button) {
+  font-size: 14px !important;
+  line-height: 21px !important;
+}
+
+:root[data-codex-window-type="electron"] nav.sidebar-foreground
+  [class*="group/section-toggle"] {
+  min-height: 28px;
+}
+
+:root[data-codex-window-type="electron"] nav.sidebar-foreground
+  [class*="group/section-toggle"] :is(div, span) {
+  font-size: 12px !important;
+  line-height: 20px !important;
+}
+
 :root[data-codex-window-type="electron"] header:has(
     [data-testid="app-shell-header-context-menu-surface"]
   ) {

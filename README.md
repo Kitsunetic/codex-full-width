@@ -33,6 +33,7 @@ measured in the official app 26.1209.22210.
 | Gap between turns | about 32px of margin | 12px |
 | Hover action rows (copy, feedback, edit) | 26px buttons, 6px top margin | 20px buttons, 2px top margin |
 | Table cell padding and line height | 8.75px (header 7px), native line height | 0.5em and 1.6, about 36px per row at 14px text (as in the Claude Code tab) |
+| Sidebar rows | 30px rows 1px apart, 10px corners, 16px/24px text, 16px section labels | 32px rows 2px apart, 8px corners, 14px/21px text, 12px/20px section labels (as in the Claude Code tab; panel width left to the app) |
 | Table text size | 12.25px (0.875 of the chat font) | 14px, same as chat text |
 | Code block text size | 12px | 13px (inline code follows its text at 0.92em, about 12.9px) |
 

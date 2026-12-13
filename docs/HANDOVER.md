@@ -71,6 +71,9 @@ This fork's prose and spacing changes, all plain CSS in `FULL_WIDTH_CSS`:
 - Consecutive paragraphs are 0.75em apart instead of the native 14px.
 - Table cells use 0.5em vertical padding, 1.6 line height and the chat font size; code blocks use
   a 13px code font variable.
+- Sidebar rows follow the Claude Code tab: 32px rows 2px apart, 8px corners,
+  14px/21px text and 12px/20px section labels, scoped to
+  `nav.sidebar-foreground`. The panel width stays under the app's control.
 - The app's own `translate` shift on `.thread-scroll-container > div` is
   cancelled; otherwise the wide column slides under the open sidebar.
 
