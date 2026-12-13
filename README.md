@@ -28,11 +28,11 @@ measured in the official app 26.1209.22210.
 | --- | --- | --- |
 | Transcript under the open sidebar | Column is shifted left by the app's own `translate`, so the start of each line is clipped | `translate` is cancelled; text stays inside the conversation area (also proposed upstream in #1) |
 | Prose width | Paragraphs and list items capped at 48em | No cap; text wraps at the full transcript width |
-| Prose line height | 1.8 | 1.4 |
-| Gap between consecutive paragraphs | 14px (native) | 10px |
+| Prose line height | 1.8 | 1.6 (as in the Claude Code tab) |
+| Gap between consecutive paragraphs | 14px (native) | 0.75em, about 10.5px (as in the Claude Code tab) |
 | Gap between turns | about 32px of margin | 12px |
 | Hover action rows (copy, feedback, edit) | 26px buttons, 6px top margin | 20px buttons, 2px top margin |
-| Table row height | 41px (cell padding 8.75px, header 7px) | 28px at the old font size (cell padding 2px) |
+| Table cell padding and line height | 8.75px (header 7px), native line height | 0.5em and 1.6, about 36px per row at 14px text (as in the Claude Code tab) |
 | Table text size | 12.25px (0.875 of the chat font) | 14px, same as chat text |
 | Code block text size | 12px | 13px (inline code follows its text at 0.92em, about 12.9px) |
 

@@ -175,22 +175,22 @@ export const FULL_WIDTH_CSS = `
 ) :is(p, li):not(:where(table *, pre *, [data-diff-view] *)),
 :root[data-codex-window-type="electron"] .messaging-root .message-text:not(.big-emoji)
   [data-fitted-message-text]:not([data-markdown-text-style]) {
-  line-height: 1.4;
+  line-height: 1.6;
   max-inline-size: none !important;
 }
 
-/* Tighter gap between consecutive paragraphs (the app uses 14px). First and
-   last children keep their native zero margin against the container. */
+/* Paragraph gap of 0.75em, as in the Claude Code tab (the app uses 14px). First
+   and last children keep their native zero margin against the container. */
 :root[data-codex-window-type="electron"] .thread-scroll-container
   :is([data-markdown-text-style="assistant-message"], [data-markdown-text-tone="user-message"])
   p:not(:where(li *, table *, pre *, blockquote *)):not(:first-child) {
-  margin-top: 10px !important;
+  margin-top: 0.75em !important;
 }
 
 :root[data-codex-window-type="electron"] .thread-scroll-container
   :is([data-markdown-text-style="assistant-message"], [data-markdown-text-tone="user-message"])
   p:not(:where(li *, table *, pre *, blockquote *)):not(:last-child) {
-  margin-bottom: 10px !important;
+  margin-bottom: 0.75em !important;
 }
 
 /* Tighter vertical rhythm between turns. The hover action rows (copy, edit,
@@ -244,11 +244,12 @@ export const FULL_WIDTH_CSS = `
   font-size: var(--codex-chat-font-size, 14px) !important;
 }
 
-/* Denser table rows: the blank space between rows is roughly halved
-   (row pitch 41px to 28px) by cutting the 8.75px/7px cell padding to 2px. */
+/* Table cells as in the Claude Code tab: 0.5em vertical padding and 1.6 line
+   height (the app uses 8.75px padding, 7px in the header). */
 :root[data-codex-window-type="electron"]
   [data-markdown-table="true"] :is(td, th) {
-  padding-block: 2px !important;
+  padding-block: 0.5em !important;
+  line-height: 1.6 !important;
 }
 
 :root[data-codex-window-type="electron"] header:has(

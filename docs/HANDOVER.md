@@ -66,10 +66,10 @@ region. Diagrams and media keep native wide-block limits.
 
 This fork's prose and spacing changes, all plain CSS in `FULL_WIDTH_CSS`:
 
-- Conversation prose has 1.4× line height and no width cap (the former 48em cap
+- Conversation prose has 1.6× line height and no width cap (the former 48em cap
   was removed so text wraps at the full transcript width).
-- Consecutive paragraphs are 10px apart instead of the native 14px.
-- Table cells use 2px vertical padding and the chat font size; code blocks use
+- Consecutive paragraphs are 0.75em apart instead of the native 14px.
+- Table cells use 0.5em vertical padding, 1.6 line height and the chat font size; code blocks use
   a 13px code font variable.
 - The app's own `translate` shift on `.thread-scroll-container > div` is
   cancelled; otherwise the wide column slides under the open sidebar.
